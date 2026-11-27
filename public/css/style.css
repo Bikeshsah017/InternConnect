@@ -1,0 +1,72 @@
+:root {
+  --navy: #102746;
+  --accent: #2455b5;
+  --muted: #526379;
+  --line: #c4cedb;
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: var(--navy);
+  background: #f1f4f8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+a { color: inherit; }
+.wrap { width: min(1120px, 92%); margin-inline: auto; }
+header, footer { background: white; }
+nav, footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+nav { min-height: 76px; }
+nav a { font-weight: 600; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.brand { display: flex; align-items: center; gap: .65rem; font-size: 1.35rem; letter-spacing: -.045em; }
+.mark, .success-icon { display: inline-grid; place-items: center; border-radius: .65rem; background: var(--navy); color: white; width: 40px; height: 40px; }
+.mark { font: italic bold 1.65rem Georgia, serif; }
+.layout { display: grid; grid-template-columns: 0.76fr 1.24fr; gap: 1.75rem; align-items: start; padding-block: 2.5rem; }
+.intro, .card { border-radius: 1.15rem; padding: clamp(1.4rem, 3vw, 2.5rem); }
+.intro { background: var(--navy); color: white; position: relative; overflow: hidden; min-height: 425px; }
+.kicker { text-transform: uppercase; font-weight: 700; font-size: .8rem; letter-spacing: .13em; }
+.intro .kicker { color: #adcafb; }
+h1, h2, p { margin-top: 0; }
+h1 { font-size: clamp(2.3rem, 3.6vw, 3rem); line-height: 1.06; letter-spacing: -.055em; margin-bottom: 1rem; }
+h1 span { color: #9ebefc; }
+.intro p:not(.kicker) { line-height: 1.65; max-width: 33ch; color: #dce6f4; }
+.motif { display: flex; position: absolute; bottom: -58px; right: -45px; transform: rotate(-25deg); }
+.motif i { border: 1.3rem solid #496a9c; width: 110px; height: 150px; border-radius: 65px; margin-left: -26px; }
+.motif i:nth-child(2) { border-color: #7598cd; }
+.motif i:last-child { border-color: #a2bde8; }
+.card { background: white; border: 1px solid #dae1ea; box-shadow: 0 6px 24px #132d4710; }
+h2 { font-size: 1.75rem; letter-spacing: -.04em; margin-bottom: .4rem; }
+.hint, small, .receipt > p { color: var(--muted); }
+.hint { margin-bottom: 1.6rem; }
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+.wide { grid-column: 1 / -1; }
+label, dt { display: block; font-weight: 600; font-size: .925rem; margin-bottom: .4rem; }
+input, select, textarea, button, .primary { font: inherit; border-radius: .5rem; }
+input, select, textarea { background-color: white; border: 1px solid var(--line); padding: .72rem .8rem; width: 100%; color: var(--navy); }
+select { appearance: none; padding-right: 2rem; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) center, calc(100% - 13px) center; background-size: 5px 5px; background-repeat: no-repeat; }
+textarea { resize: vertical; }
+:focus-visible { outline: 3px solid #477bce; outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: .7rem; border-top: 1px solid #dde4ed; padding-top: 1.25rem; }
+button, .primary { cursor: pointer; display: inline-block; border: 1px solid var(--line); background: white; color: var(--navy); padding: .75rem 1.15rem; font-weight: 600; text-decoration: none; }
+button:hover { background: #eef2f8; }
+.primary { background: var(--navy); color: white; border-color: var(--navy); }
+.primary:hover { background: var(--accent); }
+.alert, .error { color: #942b2b; }
+.error { font-size: .875rem; }
+[aria-invalid="true"] { border-color: #a42d2d; }
+.receipt { max-width: 680px; margin-block: 2.5rem; overflow-wrap: anywhere; }
+.success-icon { background: #d9efe6; color: #14583c; margin-bottom: 1rem; }
+dl { margin: 1.5rem 0; }
+dl div { border-top: 1px solid var(--line); padding: .75rem 0; }
+dd { margin: 0; white-space: pre-wrap; }
+footer { margin-top: auto; color: var(--muted); font-size: .9rem; }
+footer .wrap { padding-block: 1.25rem; flex-wrap: wrap; }
+.skip { position: absolute; left: -9999px; background: white; padding: .6rem; }
+.skip:focus { left: .5rem; z-index: 1; }
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; gap: 1rem; padding-block: 1.25rem; }
+  .intro { min-height: 0; }
+  .motif { display: none; }
+}
+@media (max-width: 540px) {
+  form { grid-template-columns: 1fr; }
+  nav { min-height: 64px; }
+}

@@ -1,0 +1,38 @@
+<%- include('partials/header', { title: 'Intern registration' }) %>
+<main id="main" class="wrap layout">
+  <aside class="intro">
+    <p class="kicker">Intern registration portal</p>
+    <h1>Welcome to<br>InternConnect<span>.</span></h1>
+    <p>Introduce yourself, share your skills, and choose the internship domain you want to explore.</p>
+    <div class="motif" aria-hidden="true"><i></i><i></i><i></i></div>
+  </aside>
+  <section class="card" id="registration" aria-labelledby="form-title">
+    <h2 id="form-title">Registration form</h2>
+    <p class="hint">All fields are required except the short message.</p>
+    <% if (Object.keys(errors).length) { %>
+      <p class="alert" role="alert">Please review the highlighted fields below.</p>
+    <% } %>
+    <form action="/submit" method="post">
+      <% for (const field of fields) { %>
+        <div class="field <%= ['domain', 'skills', 'message'].includes(field.name) ? 'wide' : '' %>">
+          <label for="<%= field.name %>"><%= field.label %> <% if (field.optional) { %><small>(optional)</small><% } %></label>
+          <% if (field.name === 'domain') { %>
+            <select id="domain" name="domain" required aria-invalid="<%= !!errors.domain %>" aria-describedby="domain-error">
+              <option value="">Select your domain</option>
+              <% for (const domain of domains) { %>
+                <option <%= values.domain === domain ? 'selected' : '' %>><%= domain %></option>
+              <% } %>
+            </select>
+          <% } else if (field.name === 'message') { %>
+            <textarea id="message" name="message" rows="3" maxlength="<%= field.max %>" placeholder="<%= field.placeholder %>" aria-invalid="<%= !!errors.message %>" aria-describedby="message-error"><%= values.message || '' %></textarea>
+          <% } else { %>
+            <input id="<%= field.name %>" name="<%= field.name %>" type="<%= field.name === 'email' ? 'email' : 'text' %>" maxlength="<%= field.max %>" value="<%= values[field.name] || '' %>" placeholder="<%= field.placeholder %>" required aria-invalid="<%= !!errors[field.name] %>" aria-describedby="<%= field.name %>-error">
+          <% } %>
+          <span class="error" id="<%= field.name %>-error"><%= errors[field.name] || '' %></span>
+        </div>
+      <% } %>
+      <div class="actions wide"><button class="primary" type="submit">Submit registration</button><button type="reset">Reset</button></div>
+    </form>
+  </section>
+</main>
+<%- include('partials/footer') %>

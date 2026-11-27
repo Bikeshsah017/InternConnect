@@ -1,0 +1,13 @@
+{
+  "name": "internconnect",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Intern registration portal for the Cognifyz Level 1 internship task",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  }
+}

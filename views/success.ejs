@@ -1,0 +1,14 @@
+<%- include('partials/header', { title: 'Registration received' }) %>
+<main id="main" class="wrap receipt card">
+  <span class="success-icon" aria-hidden="true">✓</span>
+  <p class="kicker">Registration received</p>
+  <h1>Welcome, <%= values.fullName %>!</h1>
+  <p>Your registration was submitted successfully. Here are the details you shared.</p>
+  <dl>
+    <% for (const field of fields) { %>
+      <div><dt><%= field.label %></dt><dd><%= values[field.name] || 'No message provided' %></dd></div>
+    <% } %>
+  </dl>
+  <a class="primary" href="/">Back to Registration</a>
+</main>
+<%- include('partials/footer') %>
